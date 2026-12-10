@@ -1,26 +1,31 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Suspense } from 'react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { MenuFlipbook } from '@/components/menu-flipbook'
+import { MenuBrowser } from '@/components/menu-browser'
 import { MenuOffers } from '@/components/menu-offers'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
 export const metadata: Metadata = {
-  title: 'Explore the Menu | Tapriwala Peelamedu',
+  title: 'Menu & Prices | Tapriwala Peelamedu',
   description:
-    'Browse Tapriwala’s tea, snacks, chaat, sandwiches, coolers, milkshakes, rice bowls and meal combos in Peelamedu, Coimbatore.',
+    'Browse Tapriwala Peelamedu’s full digital menu with verified prices — specialty chai, vada pav, snacks, chaat, grilled sandwiches, wraps, coolers, milkshakes, rice bowls and desserts.',
+  alternates: { canonical: '/menu' },
+  openGraph: {
+    title: 'Menu & Prices | Tapriwala Peelamedu',
+    description: 'Explore specialty chai, snacks, chaat, sandwiches, coolers, milkshakes and rice bowls at Tapriwala Peelamedu.',
+    url: '/menu',
+    type: 'website',
+    locale: 'en_IN',
+  },
 }
 
-type MenuPageProps = { searchParams: Promise<{ category?: string }> }
-
-export default async function MenuPage({ searchParams }: MenuPageProps) {
-  const params = await searchParams
-
+export default function MenuPage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main id="main-content">
         <section className="menu-page section-shell">
           <Link className="back-link" href="/">
             <ArrowLeft aria-hidden="true" /> Back to Tapriwala
@@ -33,10 +38,14 @@ export default async function MenuPage({ searchParams }: MenuPageProps) {
               A World of<br />
               <em>Flavours.</em>
             </h1>
-            <p>Turn through the Tapriwala menu book for tea, snacks and good times.</p>
+            <p>
+              Search our complete Peelamedu digital menu, filter by category or budget, download the PDF menu, or flip through our interactive menu book.
+            </p>
           </div>
 
-          <MenuFlipbook key={params.category ?? 'menu-cover'} initialCategory={params.category} />
+          <Suspense fallback={<div className="digital-menu-loading">Loading Tapriwala menu…</div>}>
+            <MenuBrowser />
+          </Suspense>
 
           <section className="menu-offers-section" aria-labelledby="other-offers-title">
             <div className="menu-offers-heading">

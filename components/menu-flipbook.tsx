@@ -29,7 +29,12 @@ import {
 } from '@/lib/menu-data'
 
 type FlipBookHandle = {
-  pageFlip: () => { flipNext: () => void; flipPrev: () => void; getCurrentPageIndex: () => number }
+  pageFlip: () => {
+    flipNext: () => void
+    flipPrev: () => void
+    turnToPage?: (pageNum: number) => void
+    getCurrentPageIndex: () => number
+  }
 }
 
 type FlipBookComponentProps = {
@@ -101,15 +106,32 @@ function MenuSectionTable({ block, compact = false }: { block: MenuSectionBlock;
   )
 }
 
-export function MenuFlipbook({ initialCategory }: { initialCategory?: string }) {
+export function MenuFlipbook({
+  initialCategory,
+  autoOpenKey = 0,
+}: {
+  initialCategory?: string
+  autoOpenKey?: number
+}) {
   const bookRef = useRef<FlipBookHandle | null>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const startPage = initialCategory && categoryPageMap[initialCategory] ? categoryPageMap[initialCategory] : 0
   const totalPages = 10
-  const [opened, setOpened] = useState(startPage > 0)
+  const [opened, setOpened] = useState(startPage > 0 || autoOpenKey > 0)
   const [page, setPage] = useState(startPage)
   const [bookReady, setBookReady] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
+
+  useEffect(() => {
+    if (autoOpenKey > 0) {
+      setOpened(true)
+    }
+  }, [autoOpenKey])
 
   const syncPage = useCallback((event: { data: number }) => setPage(event.data), [])
   const turn = useCallback((direction: 'next' | 'previous') => {
@@ -212,7 +234,7 @@ export function MenuFlipbook({ initialCategory }: { initialCategory?: string }) 
               showCover
               drawShadow
               maxShadowOpacity={0.32}
-              flippingTime={850}
+              flippingTime={reducedMotion ? 80 : 850}
               useMouseEvents
               mobileScrollSupport
               swipeDistance={24}
@@ -402,7 +424,7 @@ export function MenuFlipbook({ initialCategory }: { initialCategory?: string }) 
                 <div className="pm-page-inner">
                   <div className="pm-banner-photo">
                     <Image
-                      src="/tapriwala-chai-hero.png"
+                      src="/tapriwala-chai-hero.webp"
                       alt="Tapriwala chilled coolers & teas"
                       fill
                       sizes="360px"

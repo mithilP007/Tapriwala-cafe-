@@ -5,11 +5,14 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu as MenuIcon, X } from 'lucide-react'
 import { BrandLogo } from '@/components/brand-logo'
+import { InstagramIcon } from '@/components/instagram-icon'
+import { siteConfig } from '@/lib/site-config'
 
 const links = [
   { label: 'Home', href: '/' },
   { label: 'Menu', href: '/menu' },
   { label: 'Ambience', href: '/ambience' },
+  { label: 'Our story', href: '/our-story' },
   { label: 'Visit us', href: '/visit-us' },
 ]
 
@@ -42,6 +45,9 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <div className="header-inner section-shell">
         <BrandLogo />
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -55,38 +61,70 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link
-          className="header-cta"
-          href="/visit-us"
-          aria-current={pathname === '/visit-us' ? 'page' : undefined}
-        >
-          Visit us <ArrowUpRight aria-hidden="true" />
-        </Link>
-        <div className="mobile-menu" ref={mobileMenuRef}>
-          <button
-            type="button"
-            className="mobile-menu-toggle"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation-panel"
-            aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-            onClick={() => setMenuOpen((prev) => !prev)}
+        <div className="header-actions">
+          <a
+            className="header-social-link"
+            href={siteConfig.links.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Tapriwala Peelamedu on Instagram"
+            title="Instagram (@tapriwala_peelamedu)"
           >
-            {menuOpen ? <X aria-hidden="true" /> : <MenuIcon aria-hidden="true" />}
-          </button>
-          {menuOpen && (
-            <nav id="mobile-navigation-panel" aria-label="Mobile navigation">
-              {links.map((link) => (
-                <Link
-                  href={link.href}
-                  key={link.href}
-                  aria-current={pathname === link.href ? 'page' : undefined}
+            <InstagramIcon />
+          </a>
+          <Link
+            className="header-cta"
+            href="/visit-us"
+            aria-current={pathname === '/visit-us' ? 'page' : undefined}
+          >
+            Find us <ArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="mobile-header-controls">
+          <a
+            className="header-social-link mobile-social-link"
+            href={siteConfig.links.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Tapriwala Peelamedu on Instagram"
+          >
+            <InstagramIcon />
+          </a>
+          <div className="mobile-menu" ref={mobileMenuRef}>
+            <button
+              type="button"
+              className="mobile-menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation-panel"
+              aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X aria-hidden="true" /> : <MenuIcon aria-hidden="true" />}
+            </button>
+            {menuOpen && (
+              <nav id="mobile-navigation-panel" aria-label="Mobile navigation">
+                {links.map((link) => (
+                  <Link
+                    href={link.href}
+                    key={link.href}
+                    aria-current={pathname === link.href ? 'page' : undefined}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <a
+                  href={siteConfig.links.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mobile-drawer-social"
                   onClick={() => setMenuOpen(false)}
                 >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          )}
+                  <InstagramIcon /> Instagram ({siteConfig.links.instagramHandle})
+                </a>
+              </nav>
+            )}
+          </div>
         </div>
       </div>
     </header>

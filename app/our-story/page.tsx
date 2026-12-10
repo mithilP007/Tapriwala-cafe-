@@ -8,8 +8,17 @@ import { SiteFooter } from '@/components/site-footer'
 import { BotanicalCornerLeaves } from '@/components/botanical-accents'
 
 export const metadata: Metadata = {
-  title: 'About Tapriwala | Tapriwala',
-  description: 'Discover the personality of Tapriwala, a contemporary tea café in Peelamedu, Coimbatore.',
+  title: 'Our Story | Tapriwala Peelamedu',
+  description: 'Discover the story and personality of Tapriwala — a contemporary Indian tea café in Peelamedu, Coimbatore.',
+  alternates: { canonical: '/our-story' },
+  openGraph: {
+    title: 'Our Story | Tapriwala Peelamedu',
+    description: 'Traditional tapri warmth meets contemporary Peelamedu café culture.',
+    url: '/our-story',
+    type: 'website',
+    locale: 'en_IN',
+    images: [{ url: '/tapriwala-exterior.webp', alt: 'Tapriwala Peelamedu exterior' }],
+  },
 }
 
 const values = [
@@ -34,7 +43,7 @@ export default function OurStoryPage() {
   return (
     <>
       <SiteHeader />
-      <main className="interior-page">
+      <main id="main-content" className="interior-page">
         <LandingPageIntro
           eyebrow="About Tapriwala"
           title={
@@ -49,7 +58,7 @@ export default function OurStoryPage() {
         <section className="story-detail section-shell">
           <figure className="story-detail-photo">
             <Image
-              src="/tapriwala-exterior.png"
+              src="/tapriwala-exterior.webp"
               alt="The welcoming Tapriwala café exterior in Peelamedu with brick arches and outdoor seating"
               fill
               sizes="(max-width: 760px) 92vw, 54vw"
@@ -81,7 +90,7 @@ export default function OurStoryPage() {
           <figure className="story-spread-card">
             <div className="story-spread-image">
               <Image
-                src="/tapriwala-interior.png"
+                src="/tapriwala-interior.webp"
                 alt="Tapriwala interior dining room with arched windows and timber tables"
                 fill
                 sizes="(max-width: 760px) 92vw, 44vw"
@@ -92,7 +101,7 @@ export default function OurStoryPage() {
           <figure className="story-spread-card">
             <div className="story-spread-image">
               <Image
-                src="/tapriwala-table.png"
+                src="/tapriwala-table.webp"
                 alt="Fluted glass of chai served alongside snacks on a wooden table"
                 fill
                 sizes="(max-width: 760px) 92vw, 44vw"

@@ -2,7 +2,8 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Star, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, Star, X } from 'lucide-react'
+import { siteConfig } from '@/lib/site-config'
 
 type ReviewCard = {
   src: string
@@ -59,6 +60,7 @@ const customerReviews: ReviewCard[] = [
 
 export function CustomerReviews() {
   const [selected, setSelected] = useState<number | null>(null)
+  const [paused, setPaused] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -107,6 +109,10 @@ export function CustomerReviews() {
               />
             </span>
           </button>
+          <figcaption className="review-poster-caption">
+            <span>{review.author}</span>
+            <span>Google Review</span>
+          </figcaption>
         </figure>
       ))}
     </div>
@@ -131,11 +137,35 @@ export function CustomerReviews() {
             <Star />
             <Star />
           </span>
-          <p>Kind words and 5-star moments shared by guests who dropped by for chai and bites.</p>
+          <p>Genuine Google reviews shared by Peelamedu guests who dropped by for chai and bites.</p>
+          <div className="home-reviews-actions">
+            <a
+              className="text-link"
+              href={siteConfig.links.googleReviews}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Google reviews <ArrowUpRight aria-hidden="true" />
+            </a>
+            <button
+              type="button"
+              className="reviews-pause-btn"
+              onClick={() => setPaused((prev) => !prev)}
+              aria-pressed={paused}
+              aria-label={paused ? 'Play reviews carousel' : 'Pause reviews carousel'}
+            >
+              {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+              <span>{paused ? 'Play' : 'Pause'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="reviews-marquee" role="region" aria-label="Customer reviews carousel">
+      <div
+        className={`reviews-marquee${paused ? ' is-paused' : ''}`}
+        role="region"
+        aria-label="Customer reviews carousel"
+      >
         <div className="reviews-marquee-track">
           {renderGroup('primary', false)}
           {renderGroup('duplicate', true)}
@@ -170,7 +200,7 @@ export function CustomerReviews() {
               />
             </div>
             <figcaption>
-              <strong>{activeReview.author}</strong> — 5/5 Guest Review
+              <strong>{activeReview.author}</strong> — Verified Peelamedu Google Review
             </figcaption>
           </figure>
         )}

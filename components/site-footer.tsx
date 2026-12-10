@@ -1,12 +1,15 @@
 import Link from 'next/link'
-import { ArrowUpRight, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { BrandLogo } from '@/components/brand-logo'
+import { InstagramIcon } from '@/components/instagram-icon'
 import { TeaLeafMark } from '@/components/botanical-accents'
+import { siteConfig } from '@/lib/site-config'
 
 const footerLinks = [
   ['Home', '/'],
   ['Menu', '/menu'],
   ['Ambience', '/ambience'],
+  ['Our story', '/our-story'],
   ['Visit us', '/visit-us'],
 ] as const
 
@@ -22,7 +25,23 @@ export function SiteFooter() {
         <div className="footer-brand">
           <BrandLogo footer />
           <p className="footer-tagline">GOOD FOOD. GREAT CHAI. ALWAYS.</p>
-          <p className="footer-subtext">Contemporary tea café in Peelamedu, Coimbatore.</p>
+          <p className="footer-subtext">
+            {siteConfig.fullBusinessName} · {siteConfig.neighborhood}.
+          </p>
+          <div className="footer-social-block">
+            <span className="footer-social-label">Follow us on social media</span>
+            <a
+              className="footer-social-link"
+              href={siteConfig.links.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Tapriwala Peelamedu on Instagram"
+            >
+              <InstagramIcon />
+              <span>{siteConfig.links.instagramHandle}</span>
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <nav className="footer-nav" aria-label="Footer navigation">
           <span className="footer-label">Explore Tapriwala</span>
@@ -33,21 +52,24 @@ export function SiteFooter() {
           ))}
         </nav>
         <div className="footer-contact">
-          <span className="footer-label">Peelamedu, Coimbatore</span>
+          <span className="footer-label">{siteConfig.neighborhood}</span>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Tapriwala+415+Sowripalayam+Road+Peelamedu+Coimbatore"
+            href={siteConfig.links.googleMapsDirections}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            <MapPin aria-hidden="true" /> 415, Sowripalayam Road, Peelamedu <ArrowUpRight aria-hidden="true" />
+            <MapPin aria-hidden="true" /> {siteConfig.address.shortLine} <ArrowUpRight aria-hidden="true" />
           </a>
-          <a href="tel:+918098511777">
-            <Phone aria-hidden="true" /> 080985 11777
+          <a href={siteConfig.contact.telHref}>
+            <Phone aria-hidden="true" /> {siteConfig.contact.phoneDisplay}
           </a>
-          <p className="footer-hours-note">Tue – Sun · 12 PM – 10 PM (Mon Closed)</p>
+          <a href={siteConfig.contact.whatsappHref} target="_blank" rel="noopener noreferrer">
+            <MessageCircle aria-hidden="true" /> WhatsApp Tapriwala <ArrowUpRight aria-hidden="true" />
+          </a>
+          <p className="footer-hours-note">{siteConfig.hours.summary}</p>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Tapriwala. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.</span>
           <span className="footer-bottom-right">
             <TeaLeafMark className="footer-leaf" /> Made for good chai breaks.
           </span>

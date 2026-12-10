@@ -367,53 +367,55 @@ export function ChaiSteamScene() {
   const active = motionEnabled && isVisible && pageVisible
 
   const fallback = (
-    <Image
-      className="hero-product-image"
-      src="/tapriwala-chai-hero.png"
-      alt="A freshly brewed glass of Indian chai with rising steam"
-      fill
-      priority
-      sizes="(max-width: 760px) 100vw, 60vw"
-    />
+    <div className="chai-scene-fallback">
+      <Image
+        className="hero-product-image"
+        src="/tapriwala-chai-hero.webp"
+        alt="A freshly brewed glass of Indian chai with rising steam"
+        fill
+        sizes="(max-width: 760px) 100vw, 60vw"
+      />
+    </div>
   )
 
   return (
-    <div
-      ref={containerRef}
-      className="chai-scene chai-scene-experience"
-      role="img"
-      aria-label="Interactive 3D chai scene with fluted glass, rising steam, pouring teapot and floating spices"
-    >
-      {webglReady ? (
-        <SceneErrorBoundary fallback={fallback}>
-          <Canvas
-            frameloop={active ? 'always' : 'demand'}
-            camera={{ position: [0.25, 0.38, 6.2], fov: 36 }}
-            dpr={[1, 1.5]}
-            shadows
-            gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
-          >
-            <ambientLight intensity={1.55} color="#FFF5E9" />
-            <directionalLight position={[-3.2, 4.5, 4.8]} intensity={2.9} color="#FFF8EC" castShadow />
-            <pointLight position={[2.8, 1.2, 1.8]} color="#E9AA16" intensity={2.2} />
-            <pointLight position={[-2.2, -1.2, 2.2]} color="#FFF5E9" intensity={0.9} />
-            <FlutedChaiGlass active={active} />
-            <PouringTeapot active={active} />
-            <FloatingIngredients active={active} />
-            <OrbitControls
-              ref={controlsRef}
-              enablePan={false}
-              enableZoom={false}
-              minPolarAngle={Math.PI / 2.6}
-              maxPolarAngle={Math.PI / 1.75}
-              minAzimuthAngle={-Math.PI / 3}
-              maxAzimuthAngle={Math.PI / 3}
-            />
-          </Canvas>
-        </SceneErrorBoundary>
-      ) : (
-        fallback
-      )}
+    <div ref={containerRef} className="chai-scene chai-scene-experience">
+      <div
+        className="chai-scene-canvas-wrap"
+        role="img"
+        aria-label="Interactive 3D chai scene with fluted glass, rising steam, pouring teapot and floating spices"
+      >
+        {webglReady ? (
+          <SceneErrorBoundary fallback={fallback}>
+            <Canvas
+              frameloop={active ? 'always' : 'demand'}
+              camera={{ position: [0.25, 0.38, 6.2], fov: 36 }}
+              dpr={[1, 1.5]}
+              shadows
+              gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
+            >
+              <ambientLight intensity={1.55} color="#FFF5E9" />
+              <directionalLight position={[-3.2, 4.5, 4.8]} intensity={2.9} color="#FFF8EC" castShadow />
+              <pointLight position={[2.8, 1.2, 1.8]} color="#E9AA16" intensity={2.2} />
+              <pointLight position={[-2.2, -1.2, 2.2]} color="#FFF5E9" intensity={0.9} />
+              <FlutedChaiGlass active={active} />
+              <PouringTeapot active={active} />
+              <FloatingIngredients active={active} />
+              <OrbitControls
+                ref={controlsRef}
+                enablePan={false}
+                enableZoom={false}
+                minPolarAngle={Math.PI / 2.6}
+                maxPolarAngle={Math.PI / 1.75}
+                minAzimuthAngle={-Math.PI / 3}
+                maxAzimuthAngle={Math.PI / 3}
+              />
+            </Canvas>
+          </SceneErrorBoundary>
+        ) : (
+          fallback
+        )}
+      </div>
 
       {webglReady && (
         <div className="tea-scene-controls" aria-label="3D scene controls">

@@ -7,7 +7,7 @@ export function HeroProductImage() {
       <div className="hero-photo-wrap">
         <Image
           className="hero-product-image"
-          src="/tapriwala-chai-hero.png"
+          src="/tapriwala-chai-hero.webp"
           alt="A freshly brewed glass of Indian chai served on a wooden coaster with cardamom and tea leaves"
           fill
           priority

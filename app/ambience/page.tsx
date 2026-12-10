@@ -1,50 +1,26 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Armchair, Columns3, Flame, Lamp, Leaf, Sparkles } from 'lucide-react'
 import { LandingPageIntro } from '@/components/landing-page-intro'
-import { ChaiSteamScene } from '@/components/chai-steam-scene'
+import { AmbienceGallery } from '@/components/ambience-gallery'
+import { ChaiSteamSceneLazy } from '@/components/chai-steam-scene-lazy'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
 export const metadata: Metadata = {
-  title: 'Café Ambience | Tapriwala',
+  title: 'Café Ambience | Tapriwala Peelamedu',
   description:
-    'Take a look inside Tapriwala in Peelamedu, Coimbatore and experience our interactive 3D freshly brewed chai moment.',
+    'Step inside Tapriwala Peelamedu in Coimbatore — explore sunlit brick arches, textured walls, timber seating and our interactive 3D chai experience.',
+  alternates: { canonical: '/ambience' },
+  openGraph: {
+    title: 'Café Ambience | Tapriwala Peelamedu',
+    description: 'Explore our Peelamedu café interior, sunlit arches and interactive 3D freshly brewed chai scene.',
+    url: '/ambience',
+    type: 'website',
+    locale: 'en_IN',
+    images: [{ url: '/tapriwala-interior.webp', alt: 'Tapriwala Peelamedu interior' }],
+  },
 }
-
-const spaces = [
-  {
-    src: '/tapriwala-interior.png',
-    alt: 'Tapriwala interior with arched windows, white textured walls, timber tables and black chairs',
-    caption: 'Arched windows, textured white walls and warm timber seating',
-    className: 'ambience-photo ambience-photo-feature',
-  },
-  {
-    src: '/tapriwala-arch-corner.jpg',
-    alt: 'Sunlit arched steel window beside a vintage bicycle planter stand and tall arched shelf inside Tapriwala',
-    caption: 'Sunlit arched window nook & indoor greenery corner',
-    className: 'ambience-photo ambience-photo-portrait',
-  },
-  {
-    src: '/tapriwala-entrance.jpg',
-    alt: 'Tapriwala brick-framed doorway under an ornate wrought-iron canopy with glowing Tapriwala sign inside',
-    caption: 'Brick doorway, wrought-iron canopy & warm glowing welcome',
-    className: 'ambience-photo ambience-photo-portrait',
-  },
-  {
-    src: '/tapriwala-exterior.png',
-    alt: 'Tapriwala exterior with brick-framed arches and welcoming outdoor seating in Peelamedu',
-    caption: 'A warm welcome from the Peelamedu streetfront',
-    className: 'ambience-photo',
-  },
-  {
-    src: '/tapriwala-table.png',
-    alt: 'Chai and cafe favourites served on a rich wooden table',
-    caption: 'Your chai break, served at the table',
-    className: 'ambience-photo',
-  },
-]
 
 const architecturalDetails = [
   {
@@ -91,7 +67,7 @@ export default function AmbiencePage() {
   return (
     <>
       <SiteHeader />
-      <main className="interior-page">
+      <main id="main-content" className="interior-page">
         <LandingPageIntro
           eyebrow="Take a look around"
           title={
@@ -100,19 +76,10 @@ export default function AmbiencePage() {
               <em>Unwind.</em>
             </>
           }
-          description="Arched windows, white textured walls, warm wood tables and inviting seating. Step inside the actual Tapriwala café in Peelamedu."
+          description="Arched windows, white textured walls, warm wood tables and inviting seating. Step inside Tapriwala Peelamedu — click any photograph to view full screen."
         />
 
-        <section className="ambience-editorial section-shell" aria-label="Tapriwala café photographs">
-          {spaces.map((space) => (
-            <figure className={space.className} key={space.src}>
-              <div className="ambience-photo-media">
-                <Image src={space.src} alt={space.alt} fill sizes="(max-width: 760px) 92vw, 48vw" />
-              </div>
-              <figcaption>{space.caption}</figcaption>
-            </figure>
-          ))}
-        </section>
+        <AmbienceGallery />
 
         <section className="ambience-details section-shell" aria-labelledby="ambience-details-title">
           <div className="ambience-details-head">
@@ -147,8 +114,8 @@ export default function AmbiencePage() {
             <Link className="button button-primary" href="/visit-us">
               Plan your visit <ArrowRight aria-hidden="true" />
             </Link>
-            <Link className="text-link" href="/gallery">
-              Explore photographs <ArrowRight aria-hidden="true" />
+            <Link className="text-link" href="/menu">
+              Browse the menu <ArrowRight aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -159,7 +126,7 @@ export default function AmbiencePage() {
           aria-label="Interactive 3D chai scene"
         >
           <div className="tea-scene-frame">
-            <ChaiSteamScene />
+            <ChaiSteamSceneLazy />
             <span className="tea-scene-caption">A little warmth, in every cup.</span>
           </div>
           <div className="tea-scene-note">
